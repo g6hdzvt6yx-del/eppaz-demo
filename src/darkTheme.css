@@ -1,0 +1,271 @@
+/* Shared dark visual system for every workspace tab and dialog. */
+:root{color-scheme:dark;background:#0f172a;color:#f1f5fb}
+body{margin:0;background:#0f172a}
+html body .app{
+ --paper:#0f172a;--surface:#1c2839;--surface-2:#243247;
+ --ink:#f1f5fb;--ink-soft:#aab8cb;--line:#3c4b61;
+ --brass:#b39aff;--emerald:#37d5ac;--clay:#ff7b86;--amber:#f5c35c;
+ min-height:100vh;background:var(--paper);color:var(--ink);color-scheme:dark
+}
+html body .app :is(.hd,.tabs,.sheet-hd){background:#111b2e;color:#f1f5fb}
+html body .app .tabs button.on{background:#26334b;color:#c4b5fd}
+html body .app :is(.panel,.card,.stat,.hero,.citem,.sheet,.confirm-card,.client-total,.client-facts>div,.det-item,.received-totals>div,.data-row,.directory-row,.client-choice,.client-history-row,.client-contract,.client-history,.mini-row,.prow,.lrow,.wd-row,.investor-accrual-grid>div,.cash-summary>p){background:linear-gradient(135deg,#233146,#192435);color:var(--ink);border-color:var(--line);box-shadow:inset 0 1px 0 #ffffff05;border-radius:14px}
+html body .app :is(input,select,textarea){background:#152134;color:#edf2fb;border:1px solid #42526b;border-radius:9px;padding:9px 11px;font:inherit;color-scheme:dark}
+html body .app input::placeholder,html body .app textarea::placeholder{color:#8f9eb5}
+html body .app :is(.btn,.icon-btn){background:#26354b;color:#dce5f3;border-color:#455670}
+html body .app :is(.btn.primary,.seg-toggle button.on,.directory-tabs .primary){background:#7750d5;color:#fff;border-color:#9c7aee}
+html body .app :is(.btn,.icon-btn):hover{background:#344563}
+html body .app :is(.data-row-button,.directory-row,.client-choice,.client-history-row,.citem-status-row,.prow,.monthly-profit-register button):hover{background:#2a3b53}
+html body .app :is(.btag,.build-info,.directory-row small,.client-muted){color:#aab8cb}
+html body .app :is(.filtered-summary,.client-group,.cgroup,.client-picker,.citem-comment,.monthly-profit-register-hd,.data-header,.data-center-tabs,.backup-ok){background:#202e43;color:var(--ink);border-color:var(--line)}
+html body .app :is(.filtered-summary span,.badge,.cnt){background:#2e3d51;color:#c3cedd;border:1px solid #43536b}
+html body .app :is(.badge.overdue,.citem-overdue-summary,.client-overdue,.storage-warn,.login-error){background:#402733;color:#ffadb4;border-color:#80505c}
+html body .app :is(.badge.paid,.citem-card-wa,.filtered-summary-profit){background:#173d39;color:#69e1be;border-color:#32685b}
+html body .app :is(.badge.soon,.badge.partial){background:#413827;color:#f5d590;border-color:#766343}
+html body .app :is(.citem-overdue-meta,.daily-overdue-debt){color:#ffadb4}
+html body .app :is(.received-totals>div,.received-payment-list .data-row,.received-payment-list .data-row:last-child){border-color:#43536b}
+html body .app .section-total{background:#202e43;color:var(--ink);border:1px solid #43536b}
+html body .app .section-total b{color:#c4b5fd}
+html body .app :is(td,th){border-color:#3c4b61;background:#1c2839;color:#e6edf8}
+html body .app th{background:#26354b;color:#c7d2e5}
+html body .app a{color:#a9bfff}
+html body .app :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid #b39aff;outline-offset:3px}
+html body .app .directory-list{background:transparent;border:0}
+html body .app .directory-row{margin-bottom:12px}
+html body .app .s-rem{background:#536179}
+html body .app .month-bar{background:#38485e}
+html body .app :is(.b-emerald,.lrow.paid){background:#183c36;color:#73e5bd}
+html body .app :is(.b-clay,.lrow.overdue,.filtered-summary-overdue,.app-toast){background:#402733;color:#ffadb4;border-color:#80505c}
+html body .app :is(.b-amber,.b-brass,.lrow.partial,.duplicate-client-hint,.toolbar-filter-label.active,.lbtn.defer){background:#3b3344;color:#dbc4ff;border-color:#665575}
+html body .app .b-line{background:#2e3d51;color:#c3cedd}
+html body .date-calendar{background:#1c2839;color:#edf2fb;border-color:#43536b;color-scheme:dark}
+html body .date-calendar button{color:#edf2fb;background:transparent}
+html body .date-calendar button:hover{background:#344563}
+html body .date-calendar-grid button[aria-pressed="true"]{background:#7750d5;color:white}
+html body :is(.web-card,.desk){color:#edf2fb;background:#1c2839;border-color:#43536b}
+html body :is(.web-admin-bar,.operator-client,.desk section,.desk article,.backup-import .backup-picker,.backup-compare section){color:#edf2fb;background:#202e43;border-color:#43536b}
+html body :is(.web-card,.desk) :is(input,select,textarea,button){background:#26354b;color:#edf2fb;border-color:#43536b}
+
+/* Cash ledger: balanced typography, stable columns, compact controls. */
+html body .app .cash-desk{max-width:1180px;margin:22px auto;padding:24px;font-size:13px;line-height:1.5}
+.cash-desk h2{font-size:24px;line-height:1.25;margin:0 0 12px}
+.cash-desk>p{max-width:850px;color:var(--ink-soft);font-size:13px;margin:0 0 20px}
+.cash-desk h3{font-size:21px;margin:22px 0 14px;font-variant-numeric:tabular-nums}
+.cash-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.cash-filters label{display:flex;flex-direction:column;gap:6px;color:var(--ink-soft);font-size:12px}
+html body .app .cash-filters :is(input,select){height:40px;font-size:13px}
+.cash-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:20px}
+html body .app .cash-summary>p{font-size:12px;color:var(--ink-soft);padding:14px;line-height:1.5}
+.cash-summary b{display:block;margin-top:6px;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cash-desk details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0}
+.cash-desk summary{cursor:pointer;font-size:13px;font-weight:600}
+.cash-desk details form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cash-table-wrap{overflow-x:auto;margin-top:20px}
+html body .app .cash-desk table{width:100%;min-width:850px;table-layout:fixed;border-spacing:0 8px;font-size:12px;line-height:1.45}
+html body .app .cash-desk :is(th,td){padding:12px 14px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+html body .app .cash-desk th{font-size:11px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:var(--ink-soft)}
+.cash-desk th:nth-child(1){width:12%}.cash-desk th:nth-child(2){width:26%}.cash-desk th:nth-child(3){width:17%}.cash-desk th:nth-child(4){width:17%}.cash-desk th:nth-child(5){width:16%}.cash-desk th:nth-child(6){width:12%}
+html body .app .cash-desk :is(td,th):nth-child(5){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cash-desk td:nth-child(5){font-weight:650;font-size:13px}
+.cash-desk td:first-child{white-space:nowrap;color:var(--ink-soft)}
+html body .app .cash-client{display:inline;text-align:left;padding:0;border:0;border-radius:0;background:transparent;color:#c4b5fd;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer}
+html body .app .cash-client:hover{background:transparent;text-decoration:underline}
+.cash-item{display:block;font-size:11px;color:var(--ink-soft);margin-top:5px}
+@media(max-width:600px){html body .app .cash-desk{margin:12px;padding:16px}.cash-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.cash-summary b{font-size:16px}.cash-filters label{flex:1;min-width:120px}.cash-filters select{width:100%}}
+
+/* Contract workbench */
+.advanced-filters{display:flex;flex-wrap:wrap;gap:10px;flex-basis:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.workbench-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.workbench-views{display:flex;flex-wrap:wrap;gap:8px}.workbench-hint{flex-basis:100%;color:var(--ink-soft);font-size:12px}
+.select-visible,.card-select{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft)}
+.card-select{padding:12px 18px 0}.app input[type=checkbox]{width:17px;height:17px;padding:0;accent-color:#a78bfa;flex-shrink:0}
+html body .app .citem-open-row{display:flex;flex-direction:column;gap:8px}
+html body .app .citem-overdue-main{flex-direction:column;align-items:flex-start;gap:8px}
+html body .app .overdue-days{font-size:17px;font-weight:750}
+html body .app .citem.has-overdue{border-color:var(--line)}
+html body .app .filter-chips button{color:var(--ink-soft);background:var(--surface);border-color:var(--line)}
+html body .app .filter-chips button.on{background:#3c315c;color:#e4d6ff;border-color:#a78bfa}
+html body .app .filtered-summary{position:sticky;top:0;z-index:15;background:#1b273b;box-shadow:0 8px 20px #0004;margin-bottom:14px}
+html body .app .filtered-summary-overdue{background:#2e3d51;color:var(--ink)}
+.contract-link{border:0;background:transparent;color:#c4b5fd;font:inherit;font-weight:650;text-align:left;cursor:pointer;padding:0}
+.reminder-preview{white-space:pre-wrap;font:inherit;font-size:13px;padding:14px;border:1px solid var(--line);border-radius:10px;max-height:35vh;overflow:auto}
+.sync-indicator{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink-soft);padding:6px 0}.sync-indicator .sync-dot{width:6px;height:6px;border-radius:50%;background:#37d5ac}.sync-indicator button{padding:3px 6px}
+@media(max-width:560px){.app .filtered-summary{gap:5px;padding:8px;font-size:10px}.app .filtered-summary strong{font-size:11px}.workbench-controls .seg-toggle{margin:0}.advanced-filters>select{width:100%}}
+
+html body .app .filtered-summary .filtered-summary-overdue{background:#2e3d51;color:var(--ink)}
+
+/* Contract schedule: consistent columns and quiet, expandable details. */
+html body .app .contract-sheet{max-width:940px;width:100%}
+html body .app .contract-sheet .ledger{background:transparent;border:0;overflow:visible}
+html body .app .contract-sheet .lrow{grid-template-columns:24px 112px 132px 104px minmax(0,1fr);gap:12px;background:#1c2839;color:var(--ink);border:1px solid var(--line);padding:16px;margin-bottom:10px}
+html body .app .contract-sheet .lrow.overdue{border-left:3px solid var(--clay);padding-left:14px}
+html body .app .contract-sheet :is(.lsum,.money-nowrap){white-space:nowrap;font-variant-numeric:tabular-nums}
+html body .app .contract-sheet .lsum{text-align:right}
+html body .app .contract-sheet .lbtn-group{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}
+html body .app .contract-sheet .lbtn{white-space:nowrap}
+html body .app .contract-sheet [hidden]{display:none!important}
+html body .app .contract-sheet .lbtn.defer{background:transparent;color:var(--ink-soft);border-color:var(--line)}
+html body .app .contract-sheet .partial-note{display:flex;flex-direction:column;gap:6px;color:var(--ink-soft);font-size:14px;margin:6px 0}
+html body .app .contract-sheet .partial-note strong{font-size:24px;line-height:1.3;color:var(--ink);font-weight:700}
+html body .app .contract-sheet .payment-details{grid-column:1/-1;min-width:0;font-size:13px;color:var(--ink-soft)}
+html body .app .contract-sheet .payment-details summary{cursor:pointer;padding:4px 0;width:fit-content}
+html body .app .contract-sheet .payment-details[open] summary{margin-bottom:8px}
+html body .app .contract-sheet .payment-comments svg{color:var(--emerald)}
+html body .app .contract-sheet .pay-inline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start;padding:18px;background:#152134;border:1px solid var(--line);border-radius:12px;min-width:0}
+html body .app .contract-sheet .pay-inline :is(label,.pay-date-field){display:flex;flex-direction:column;gap:7px;min-width:0;font-size:13px;color:var(--ink-soft)}
+html body .app .contract-sheet .pay-destination>div{display:grid!important;gap:12px!important}
+html body .app .contract-sheet .pay-inline :is(select,.pay-amount,.pay-comment,.pay-destination input){width:100%;min-width:0;box-sizing:border-box;font-size:14px}
+html body .app .contract-sheet .pay-inline .date-fields{width:100%;box-sizing:border-box;min-height:40px}
+html body .app .contract-sheet .pay-inline>label,html body .app .contract-sheet .pay-inline :is(.pay-form-actions,[role=alert],.payment-allocation-note){grid-column:1/-1}
+html body .app .contract-sheet .pay-inline .pay-amount-field{grid-column:1}
+html body .app .contract-sheet .pay-inline .pay-comment-field{grid-column:2}
+html body .app .contract-sheet .pay-form-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+html body .app .contract-sheet :is(.btn.primary,.lbtn.pay){background:#37d5ac;color:#092c25;border-color:#37d5ac}
+@media(max-width:760px){
+ html body .app .contract-sheet .lrow{grid-template-columns:22px minmax(0,1fr) auto;gap:10px}
+ html body .app .contract-sheet .lstatus{grid-column:2}
+ html body .app .contract-sheet .lbtn-group{grid-column:3;max-width:220px}
+}
+@media(max-width:480px){
+ html body .app .contract-sheet .pay-inline{grid-template-columns:minmax(0,1fr);padding:12px}
+ html body .app .contract-sheet .pay-inline .pay-comment-field{grid-column:1}
+ html body .app .contract-sheet .partial-note strong{font-size:21px}
+ html body .app .contract-sheet .lbtn-group{grid-column:2/-1;justify-content:flex-start;max-width:none}
+}
+/* Отметки оператора: фильтр, последняя отметка в карточке и таблице, история. */
+.mark-filter{display:flex;flex-direction:column;gap:8px;flex-basis:100%;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.mark-filter.active{border-color:#a78bfa}
+.mark-filter legend{display:flex;align-items:center;gap:6px;padding:0 4px;color:var(--ink-soft);font-size:11.5px;font-weight:600}
+.mark-filter small{color:var(--ink-soft);font-size:11px}
+.mark-filter .toolbar-filter-label{align-self:flex-start;max-width:100%}
+.mark-filter .toolbar-filter-label select{max-width:240px}
+.mark-filter-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mark-filter-chips button{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-soft);border-radius:999px;padding:5px 11px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.mark-filter-chips button.on{background:#3c315c;color:#e4d6ff;border-color:#a78bfa}
+.op-mark{display:flex;flex-direction:column;gap:5px;width:100%;min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface-2);font-size:11.5px;line-height:17px;color:var(--ink);cursor:default;text-align:left}
+.op-mark.empty{flex-direction:row;align-items:center;gap:6px;color:var(--ink-soft)}
+.op-mark.compact{padding:0;background:none;min-width:170px;max-width:240px}
+.op-mark-hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.op-mark-by{color:var(--ink-soft);font-size:11px}
+.op-mark-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#2e3d51;color:#c3cedd;border:1px solid #43536b}
+.op-mark-tag.ok{background:#173d39;color:#69e1be;border-color:#32685b}
+.op-mark-tag.warn{background:#413827;color:#f5d590;border-color:#766343}
+.op-mark-tag.bad{background:#402733;color:#ffadb4;border-color:#80505c}
+.op-mark-note{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.op-mark-note>span{overflow-wrap:anywhere;white-space:pre-wrap}
+.op-mark-note>span.clamped{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.op-mark-more,.op-mark-history{border:0;background:none;padding:0;font:inherit;font-size:11px;font-weight:600;color:var(--brass);cursor:pointer;display:inline-flex;align-items:center;gap:4px;align-self:flex-start}
+.op-mark-more:hover,.op-mark-history:hover{text-decoration:underline}
+.op-mark-extra{color:var(--amber);font-size:11px}
+.op-marks-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.op-marks-item{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.op-marks-item p{margin:0;font-size:13px;line-height:19px;overflow-wrap:anywhere;white-space:pre-wrap}
+.op-marks-foot{font-size:11.5px;margin:0 0 10px}
+.op-marks-error{color:var(--clay);font-size:12px}
+@media(max-width:560px){.mark-filter .toolbar-filter-label{align-self:stretch}.mark-filter .toolbar-filter-label select{max-width:none;flex:1}}
+
+/* Табличный вид договоров: компактные строки, закреплённый заголовок, вся ширина экрана. */
+html body .app main.wrap.wrap-table{max-width:min(1480px,100%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html body .app .filtered-summary.compact{position:static;box-shadow:none;flex-wrap:wrap;overflow:visible;gap:4px 6px;padding:6px 10px;margin:0 0 8px;font-size:11px;scrollbar-width:thin}
+html body .app .filtered-summary.compact>*{flex:0 0 auto;white-space:nowrap}
+html body .app .filtered-summary.compact span{padding:2px 7px}
+html body .app .filtered-summary.compact strong{font-size:11.5px}
+/* Широкий экран: таблица целиком помещается — заголовок прилипает к верху окна при прокрутке страницы. */
+.contracts-table-wrap{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+html body .app .contracts-table thead th:first-child{border-top-left-radius:11px}html body .app .contracts-table thead th:last-child{border-top-right-radius:11px}
+/* Средняя ширина: без горизонтальной прокрутки — «След. действие» переезжает под отметку. */
+@media(min-width:761px) and (max-width:1180px){
+ html body .app .contracts-table :is(th,td).c-next{display:none}
+ html body .app .contracts-table .mark-next{display:block;margin-top:3px}.mark-next .next-cell{flex-direction:row;flex-wrap:wrap;gap:2px 10px}
+ html body .app .contracts-table th.c-mark{width:34%}html body .app .contracts-table th.c-overdue{width:118px}html body .app .contracts-table th.c-remaining{width:96px}html body .app .contracts-table th.c-action{width:126px}
+ html body .app .contracts-table :is(td,th){padding-left:8px;padding-right:8px}
+ .od-pill{padding:3px 7px}
+ .contracts-table .client-sub{flex-wrap:wrap;column-gap:8px}
+}
+@media(min-width:761px) and (max-width:960px){
+ html body .app .contracts-table th.c-mark{width:30%}html body .app .contracts-table th.c-overdue{width:104px}html body .app .contracts-table th.c-remaining{width:90px}
+ html body .app .contracts-table th.c-check{width:32px}
+}
+html body .app .contracts-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12.5px;line-height:1.35}
+/* Ширины задаются заголовками (table-layout:fixed); «Клиент · товар» забирает остаток. */
+.contracts-table th.c-check{width:36px}.contracts-table th.c-overdue{width:150px}.contracts-table th.c-remaining{width:112px}
+.contracts-table th.c-mark{width:30%}.contracts-table th.c-next{width:150px}.contracts-table th.c-action{width:128px}
+.mark-next{display:none}
+html body .app .contracts-table :is(td,th){padding:6px 10px;text-align:left;vertical-align:middle;border:0;border-bottom:1px solid #2c3a50;border-radius:0;background:none}
+html body .app .contracts-table thead th{position:sticky;top:0;z-index:2;background:#16233a;color:var(--ink-soft);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;padding-top:8px;padding-bottom:8px;border-bottom-color:var(--line)}
+html body .app .contracts-table :is(td,th).num{text-align:right}
+html body .app .contracts-table tbody tr:hover td{background:#22304580}
+html body .app .contracts-table tbody tr:last-child td{border-bottom:0}
+.contracts-table th.sortable button{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.contracts-table th.sortable button:hover,.contracts-table th.sorted button{color:#c4b5fd}
+.contracts-table .sort-mark{font-size:11px;opacity:.55}.contracts-table th.sorted .sort-mark{opacity:1}
+.contracts-table td.c-check,.contracts-table th.c-check{text-align:center;padding-left:8px;padding-right:4px}
+.contracts-table td.c-client{min-width:0}
+.contracts-table .contract-link{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.contracts-table .client-sub{display:flex;gap:4px 10px;min-width:0;margin-top:1px;font-size:11.5px;color:var(--ink-soft)}
+.contracts-table .client-item{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contracts-table .client-phone{flex:0 0 auto;color:var(--ink-soft);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.contracts-table .client-phone:hover{color:#c4b5fd}
+.contracts-table td.c-remaining{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.od-pill{display:inline-flex;flex-direction:column;gap:0;padding:3px 9px;border-radius:8px;border:1px solid #80505c;background:#402733;color:#ffadb4;line-height:1.3;white-space:nowrap;max-width:100%}
+.od-pill b{font-size:12px;font-weight:700}.od-pill .num{font-size:11.5px;font-variant-numeric:tabular-nums}
+.od-pill.od-low{background:#3a2f2a;border-color:#6d5442;color:#f5c9a0}
+.od-pill.od-high{background:#4e2230;border-color:#a2475a;color:#ffc2c8}
+.od-none{color:var(--ink-soft);font-size:12px}
+.contracts-table tr.row-overdue td.c-check{box-shadow:inset 3px 0 0 #80505c}
+.contracts-table tr.od-high td.c-check{box-shadow:inset 3px 0 0 #e0566a}
+.contracts-table tr.od-low td.c-check{box-shadow:inset 3px 0 0 #8a6a52}
+.mark-cell{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:1px;width:100%;min-width:0;border:0;background:none;padding:2px 4px;margin:-2px -4px;border-radius:6px;color:var(--ink);font:inherit;text-align:left}
+button.mark-cell{cursor:pointer}button.mark-cell:hover{background:#2a3850}
+.mark-cell.is-empty{color:var(--ink-soft);font-size:12px}
+.mark-cell-hd{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+.mark-cell-count{min-width:16px;padding:0 4px;border-radius:999px;background:#2e3d51;color:#c3cedd;font-size:10px;font-weight:700;text-align:center;line-height:16px}
+.mark-cell-by{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft);font-size:11px}
+.mark-cell-note{flex-basis:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#d5deea}
+.mark-cell .op-mark-tag{padding:0 7px;font-size:10.5px;line-height:17px}
+.next-cell{display:flex;flex-direction:column;gap:2px}
+.next-cell.is-empty{color:var(--ink-soft)}
+.next-item{display:flex;align-items:baseline;gap:5px;white-space:nowrap;min-width:0}
+.next-item b{font-size:12px;font-variant-numeric:tabular-nums}
+.next-item small{color:var(--ink-soft);font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+.next-item.today b{color:var(--amber)}.next-item.late b{color:#ff8f99}.next-item.future b{color:#9fdcc8}
+html body .app .btn.btn-xs{padding:5px 9px;font-size:11.5px;border-radius:7px;white-space:nowrap;line-height:1.2}
+.contracts-table td.c-action{text-align:right}
+.sort-dir{white-space:nowrap}
+
+/* Средние экраны: прячем второстепенное, таблица остаётся таблицей. */
+
+/* Узкие экраны: каждая строка — компактный блок, заголовок не нужен. */
+@media(max-width:760px){
+ .contracts-table-wrap{max-height:none;overflow:visible;border:0;background:none}
+ html body .app .contracts-table{min-width:0;table-layout:auto}
+ .contracts-table thead{display:none}
+ .contracts-table,.contracts-table tbody{display:block}
+ html body .app .contracts-table tbody tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"check client remaining" "check overdue next" "check mark mark" "check action action";gap:6px 10px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+ html body .app .contracts-table tbody td{display:block;padding:0;border:0;min-width:0}
+ .contracts-table td.c-check{grid-area:check;padding-top:2px}.contracts-table td.c-client{grid-area:client}.contracts-table td.c-remaining{grid-area:remaining}
+ .contracts-table td.c-overdue{grid-area:overdue}.contracts-table td.c-next{grid-area:next;justify-self:end;text-align:right}.contracts-table td.c-mark{grid-area:mark}
+ .contracts-table td.c-action{grid-area:action;text-align:left}
+ html body .app .contracts-table td.c-action .btn{width:100%;justify-content:center;padding:8px}
+ .contracts-table tr.row-overdue{border-left:3px solid #80505c}
+ .contracts-table tr td.c-check{box-shadow:none!important}
+ .next-item{justify-content:flex-end}
+ .mark-cell{margin:0;padding:6px 8px;background:var(--surface-2)}
+ .contracts-table .client-sub{flex-wrap:wrap}
+ html body .app .contracts-table tbody tr:hover td{background:none}
+}
+html body .app .clist-toolbar .toolbar-select{max-width:100%}
+html body .app main.wrap-table .search-box{flex:1 1 320px}
+/* Итог расчёта в форме договора: в тёмной теме фон брал цвет текста (--ink) и плитки были белыми с бледным текстом. */
+html body .app .calc>div{background:linear-gradient(135deg,#2b2a52,#1c2839);color:#f1f5fb;box-shadow:inset 0 0 0 1px #4a4380}
+html body .app .calc span{color:#aab8cb}
+html body .app .calc b{color:#f1f5fb}
+
+html body .app .pay-status-table{border-color:#43536b}
+html body .app .pay-status-table button{background:#1d2a3d;color:var(--ink);border-color:#34435a}
+html body .app .pay-status-table button:hover{background:#2a3b53}
+html body .app :is(.pay-status-hd,.pay-status-ft){background:#202e43;color:var(--ink);border-color:#43536b}
+html body .app .pay-status-table.is-paid strong{color:#5fd39a}
+html body .app :is(.pay-status-table.is-unpaid strong,.pay-status-late,.pay-status-late small){color:#ff8f86}
+html body .app .pay-status-table.is-unpaid strong.pay-status-wait{color:var(--ink)}
