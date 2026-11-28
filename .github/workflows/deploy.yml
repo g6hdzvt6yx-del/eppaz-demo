@@ -31,9 +31,6 @@ jobs:
           # Публичный ключ тестовой базы — его и так видно в браузере, это не секрет.
           VITE_SUPABASE_URL: https://umydcdrwvqlzqbxcyfui.supabase.co
           VITE_SUPABASE_ANON_KEY: sb_publishable_BbwPzSrnrk4LjBPQpV3GXQ_4oSZuew2
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
